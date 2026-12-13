@@ -35,16 +35,13 @@ else {
 //----------------------END "DO NOT MODIFY" SECTION-------------------------------
 
 def getGitHash = {
-    def stdout = new ByteArrayOutputStream()
-    exec {
+    return providers.exec {
         if (System.getProperty('os.name').toLowerCase(Locale.ROOT).contains('windows')) {
             commandLine 'cmd', '/c', 'git', 'rev-parse', '--short', 'HEAD'
         } else {
             commandLine 'git', 'rev-parse', '--short', 'HEAD'
         }
-        standardOutput = stdout
-    }
-    return stdout.toString().trim()
+    }.standardOutput.asText.get().trim()
 }
 
 repositories {
